@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云会话读档授权</title>
+<style>
+*{box-sizing:border-box}body{max-width:680px;margin:24px auto;padding:0 18px;font:17px/1.65 system-ui,sans-serif;background:#eef3f7;color:#19334b}
+main{padding:22px;border:1px solid #d5e0ea;border-radius:14px;background:white}
+h1{font-size:28px}button{padding:9px 14px;border:1px solid #244d73;border-radius:8px;background:#244d73;color:white;font:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #287b65;outline-offset:3px}
+textarea{width:100%;font:15px/1.6 monospace;overflow-wrap:anywhere;padding:9px}a{color:#244d73}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}#status{overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<a href="/">返回复习总览</a>
+<h1>云会话读档授权</h1>
+<p>为当前登录账号生成一份独立凭据，供云会话查询复习进度、已交卷答案与评分。凭据 30 天后到期。重新生成将替换旧凭据，也可随时撤销。</p>
+<p id="status" role="status">正在读取授权状态…</p>
+<div class="actions"><button id="issue" disabled>生成或替换凭据</button><button id="revoke" disabled>撤销凭据</button></div>
+<section id="issued" hidden>
+<label for="token">本次生成的只读凭据</label>
+<textarea id="token" readonly rows="4" spellcheck="false" autocomplete="off"></textarea>
+<p>请将它填入 Codex 云环境的个人 HTTP secret，变量名为 STUDY_READ_TOKEN，允许域名为此复习站点的完整域名。页面关闭或刷新后无法再次查看这份凭据。</p>
+<button id="clear">清除页面中的凭据</button>
+</section>
+<p>授权后，云会话可以通过进度查询接口读档。是否能从私有站点网关访问该接口，还需在云环境配置完成后验证。</p>
+</main>
+<script>
+const status = document.querySelector('#status');
+const issue = document.querySelector('#issue');
+const revoke = document.querySelector('#revoke');
+const tokenField = document.querySelector('#token');
+const issued = document.querySelector('#issued');
+function clearToken() {
+  tokenField.value = '';
+  issued.hidden = true;
+}
+async function access(method = 'GET') {
+  const response = await fetch('/api/read-access', method === 'GET' ? {} : {
+    method, headers:{'content-type':'application/json'}, body:JSON.stringify({})
+  });
+  const value = await response.json();
+  if (!response.ok) throw Error(value.error ?? '授权操作失败。');
+  return value;
+}
+function describe(value) {
+  return value.active ? '凭据有效，到期时间 ' + new Date(value.expiresAt).toLocaleString('zh-CN') : '当前没有有效的云会话读档凭据。';
+}
+async function run(method) {
+  issue.disabled = true;
+  revoke.disabled = true;
+  clearToken();
+  try {
+    const value = await access(method);
+    if (value.token) {
+      tokenField.value = value.token;
+      issued.hidden = false;
+      status.textContent = describe({active:true, expiresAt:value.expiresAt});
+    } else status.textContent = describe(value);
+  } catch(error) {
+    status.textContent = error.message;
+  } finally {
+    issue.disabled = false;
+    revoke.disabled = false;
+  }
+}
+issue.addEventListener('click', () => run('POST'));
+revoke.addEventListener('click', () => run('DELETE'));
+document.querySelector('#clear').addEventListener('click', clearToken);
+window.addEventListener('pagehide', clearToken);
+run('GET');
+</script>
+</body></html>

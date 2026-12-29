@@ -1,0 +1,312 @@
+{
+  "pack": {
+    "id": "RK-M30-001",
+    "phase": "诊断",
+    "mode": "综合知识",
+    "title": "综合知识起点诊断",
+    "why": "设备 A 已完成的首套基线",
+    "questions": [
+      {
+        "id": "M30-001-01",
+        "type": "历年考点改编",
+        "topic": "软件工程",
+        "key": "RUP-ELABORATION",
+        "prompt": "项目已经明确愿景和范围。团队接下来要建立可执行的架构基线，并尽早处理主要技术风险。对应 RUP 的哪个阶段？",
+        "options": [
+          "初始",
+          "细化（精化）",
+          "构建",
+          "移交"
+        ],
+        "correct": 1,
+        "explanation": "细化阶段着重处理关键风险和建立架构基线。初始阶段主要明确范围与可行性，构建阶段再集中实现功能。",
+        "tip": "RUP：初始定范围，细化稳架构，构建交功能，移交面向用户。",
+        "source": "2025 上半年综合知识考后整理",
+        "href": "https://www.educity.cn/rk/5392924.html",
+        "fingerprint": "927251f5a4c5c9f67bc709432e8ebe560f9681ea4a3a5c09523ea03092ca8dde",
+        "difficulty": 2
+      },
+      {
+        "id": "M30-001-02",
+        "type": "核心考点",
+        "topic": "数据库",
+        "key": "THIRD-NORMAL-FORM",
+        "prompt": "有关系「员工（工号，部门号，部门名）」。工号是主键，每个部门号确定一个部门名。哪个做法可以消除由这一传递依赖造成的冗余？",
+        "options": [
+          "把工号和部门名一起定义为主键",
+          "每位员工另存一份部门名",
+          "拆出部门表，员工表只保存部门号作为引用",
+          "删除工号，依靠员工姓名匹配"
+        ],
+        "correct": 2,
+        "explanation": "工号决定部门号，部门号决定部门名，形成对主键的传递依赖。把部门名称放在部门表可以避免在多条员工记录中重复维护。",
+        "tip": "用函数依赖识别冗余。区分对复合键的部分依赖和经非键属性传递的依赖。",
+        "source": "《系统架构设计师教程》第 2 版",
+        "href": "https://www.tup.tsinghua.edu.cn/bookscenter/book_09190101.html",
+        "fingerprint": "47dae4d04770a00909021978f59a20450e947d950e454392ac318d07ee00916e",
+        "difficulty": 2
+      },
+      {
+        "id": "M30-001-03",
+        "type": "历年考点改编",
+        "topic": "项目计划",
+        "key": "CPM-LONGEST-PATH",
+        "prompt": "活动 A 耗时 3 天，完成后 B（4 天）和 C（6 天）并行开始。D 耗时 2 天，必须等 B 和 C 都完成才开始。资源充足时，项目最早多久完成？",
+        "options": [
+          "9 天",
+          "15 天",
+          "12 天",
+          "11 天"
+        ],
+        "correct": 3,
+        "explanation": "D 要等较晚完成的 C。最早完工时间为 3＋max(4,6)＋2＝11 天，关键路径是 A→C→D。",
+        "tip": "路径相加，并行分支汇合取最晚。关键路径决定整个项目的最早完工时间。",
+        "source": "2025 上半年综合知识考后整理",
+        "href": "https://www.educity.cn/rk/5392924.html",
+        "fingerprint": "82c07e3e793865159e4553e50641a612e729162c376f50053fe5cf3b910053e6",
+        "difficulty": 2
+      },
+      {
+        "id": "M30-001-04",
+        "type": "核心考点",
+        "topic": "性能计算",
+        "key": "AMDAHL-TOTAL-TIME",
+        "prompt": "某服务原总耗时 100 ms，其中可优化模块占 60 ms。只把该模块的速度提高到原来的 3 倍，其他耗时不变。新的总耗时是多少？",
+        "options": [
+          "60 ms",
+          "约 33 ms",
+          "40 ms",
+          "20 ms"
+        ],
+        "correct": 0,
+        "explanation": "优化部分变为 60÷3＝20 ms，其他部分仍为 40 ms，总耗时 60 ms。",
+        "tip": "Amdahl 思路：用整体口径计算收益，未优化部分形成下限。",
+        "source": "《系统架构设计师教程》第 2 版",
+        "href": "https://www.tup.tsinghua.edu.cn/bookscenter/book_09190101.html",
+        "fingerprint": "6a47f95db95dec2b1ea5b7645bd00361c2e84095724a03d01d28a3e7eee09a90",
+        "difficulty": 2
+      },
+      {
+        "id": "M30-001-05",
+        "type": "历年考点改编",
+        "topic": "配置管理",
+        "key": "PCA-VS-FCA",
+        "prompt": "软件交付前，验收人员核对交付包中的版本号、可执行件及发布清单与批准的配置基线是否一致。这里主要进行什么检查？",
+        "options": [
+          "用户体验测试",
+          "功能配置审计（FCA）",
+          "物理配置审计（PCA）",
+          "可靠性加速试验"
+        ],
+        "correct": 2,
+        "explanation": "PCA 关注实际交付配置与文档、清单及基线是否一致。FCA 更关注规定的功能和性能是否已实现并得到验证。",
+        "tip": "审计题先找核对对象。交付件与基线一致偏 PCA，功能性能达标偏 FCA。",
+        "source": "2026 下半年综合知识考后整理",
+        "href": "https://www.educity.cn/rk/5546784.html",
+        "fingerprint": "eb783f33d2983eaccee748366911418d5d3f0c53237fe13bc022ebd39ea0767c",
+        "difficulty": 2
+      },
+      {
+        "id": "M30-001-06",
+        "type": "核心考点",
+        "topic": "网络",
+        "key": "LONGEST-PREFIX-MATCH",
+        "prompt": "路由表同时有 10.12.0.0/16、10.12.8.0/24、10.12.8.128/25 和默认路由。发往 10.12.8.141 的数据包优先匹配哪一条？",
+        "options": [
+          "10.12.0.0/16",
+          "默认路由",
+          "10.12.8.0/24",
+          "10.12.8.128/25"
+        ],
+        "correct": 3,
+        "explanation": "141 落在末字节 128～255 的 /25 范围内，/25 是各匹配项中最长前缀。",
+        "tip": "先判断是否匹配，再在匹配项中选择最长前缀。",
+        "source": "《系统架构设计师教程》第 2 版",
+        "href": "https://www.tup.tsinghua.edu.cn/bookscenter/book_09190101.html",
+        "fingerprint": "44673b78427849acfb661de68b4c30b955d82a336409542797304e9767e816a9",
+        "difficulty": 2
+      },
+      {
+        "id": "M30-001-07",
+        "type": "历年考点改编",
+        "topic": "架构风格",
+        "key": "BLACKBOARD-COLLABORATION",
+        "prompt": "多种分析组件独立工作。它们都读写同一份共享求解状态，控制器根据状态决定下一步调用哪个组件。最符合哪种架构风格？",
+        "options": [
+          "黑板风格",
+          "管道与过滤器",
+          "调用返回的固定树形结构",
+          "纯分层风格"
+        ],
+        "correct": 0,
+        "explanation": "共享问题状态、独立知识源和基于状态的控制是黑板风格的典型特征。流水线强调阶段按既定顺序把数据传给下游。",
+        "tip": "识别共享求解状态、知识源和控制策略三个角色。",
+        "source": "2024 下半年案例分析考后整理",
+        "href": "https://www.educity.cn/rk/5437194.html",
+        "fingerprint": "851d845288ab34cbc18ab9290ef4b50d972069cecc46cdf99a96a34cd0db68b8",
+        "difficulty": 2
+      },
+      {
+        "id": "M30-001-08",
+        "type": "核心考点",
+        "topic": "操作系统",
+        "key": "PAGE-REPLACEMENT-LRU",
+        "prompt": "三个页框当前放着 A、B、C。它们最后被访问的时间从早到晚是 B、A、C。新页面 D 到来且必须淘汰一个页面。LRU 会淘汰谁？",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "correct": 1,
+        "explanation": "LRU 选择距离当前最后一次被访问最久的页面，这里是 B。它不根据装入先后选择。",
+        "tip": "LRU 看最近访问时间，FIFO 看装入顺序。多个时间顺序混在题干中时，先找算法使用的口径。",
+        "source": "Operating Systems: Three Easy Pieces，分页策略章节",
+        "href": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+        "fingerprint": "3566c1535562e8324585cf98565818af5303a9d048db63b436411ea6220208cb",
+        "difficulty": 2
+      },
+      {
+        "id": "M30-001-09",
+        "type": "核心考点",
+        "topic": "软件设计",
+        "key": "COHESION-COUPLING",
+        "prompt": "某模块负责订单金额计算、页面皮肤切换和每晚日志打包。以下哪种调整最直接提高内聚性？",
+        "options": [
+          "增加模块的公开方法数量",
+          "让其他模块读取它的内部状态",
+          "让有关职责分别进入专门模块，并为跨模块调用保留明确接口",
+          "把所有职责合并到同一个全局对象"
+        ],
+        "correct": 2,
+        "explanation": "内聚关注模块内部职责的相关性。分离互不相关的任务能让每个模块围绕明确职责组织。",
+        "tip": "内聚主要看模块内部，耦合主要看模块之间。设计题可分别描述内部职责和外部依赖。",
+        "source": "《系统架构设计师教程》第 2 版",
+        "href": "https://www.tup.tsinghua.edu.cn/bookscenter/book_09190101.html",
+        "fingerprint": "d95985ed09f03680f68f3aac55b01644f6a167bbfce5bae17f1fe07425de01bd",
+        "difficulty": 2
+      },
+      {
+        "id": "M30-001-10",
+        "type": "历年考点改编",
+        "topic": "知识图谱",
+        "key": "ENTITY-RESOLUTION",
+        "prompt": "采购表中的「海星科技有限公司」与财务表中的「海星科技」共享已核实的统一社会信用代码。知识图谱应把两条记录认定为同一企业。该步骤主要是什么？",
+        "options": [
+          "图遍历",
+          "关系可视化",
+          "向量维度压缩",
+          "实体对齐"
+        ],
+        "correct": 3,
+        "explanation": "根据可核实标识判断不同来源的记录指向同一真实对象，是实体对齐或实体解析。",
+        "tip": "实体抽取负责找出实体，实体对齐负责识别多条记录是否指向同一实体。",
+        "source": "2026 下半年综合知识考后整理",
+        "href": "https://www.educity.cn/rk/5546782.html",
+        "fingerprint": "9022059c318d0ad2b302a69ea251c743fbca0dee2c1bd38fb8a4f2f5cbd41b26",
+        "difficulty": 2
+      },
+      {
+        "id": "M30-001-11",
+        "type": "核心考点",
+        "topic": "架构演化",
+        "key": "BRANCH-BY-ABSTRACTION",
+        "prompt": "核心服务运行期间要逐步替换一个旧存储适配器，并可在验证失败时切回旧实现。应先做什么？",
+        "options": [
+          "给旧、新实现定义稳定的访问接口，先让调用方依赖该接口",
+          "修改所有调用方以同时直接依赖两个存储 SDK",
+          "停服后重建整个系统",
+          "把旧与新实现的所有内部细节暴露给调用方"
+        ],
+        "correct": 0,
+        "explanation": "通过共同抽象把调用方与具体实现解耦，后续才有条件逐步切换和回退。",
+        "tip": "架构演化题先明确变化边界。接口兼容、切换条件和验证结果可以分别说明。",
+        "source": "《系统架构设计师教程》第 2 版",
+        "href": "https://www.tup.tsinghua.edu.cn/bookscenter/book_09190101.html",
+        "fingerprint": "765da093579619b9e3d6edc9ffcf9cf663f6fee8372d76f1f6e8a5f86f2ac216",
+        "difficulty": 2
+      },
+      {
+        "id": "M30-001-12",
+        "type": "热点推演",
+        "topic": "可观测性",
+        "key": "TRACE-SPAN",
+        "prompt": "网关、库存和支付服务都记录了各自耗时。要沿同一笔请求定位是哪一段跨服务调用变慢，最直接应使用哪一类数据？",
+        "options": [
+          "各服务累计日志文件大小",
+          "由 trace ID 关联起来的 spans",
+          "每周平均 CPU 使用率",
+          "部署版本数量"
+        ],
+        "correct": 1,
+        "explanation": "一条分布式 trace 由多个 span 组成，可以呈现调用链上的各段操作和时间。聚合指标能发现变慢，链路用来定位变慢发生在哪一段。",
+        "tip": "trace 表示请求链路，span 表示链路中的操作。跨服务要传播上下文才能关联。",
+        "source": "OpenTelemetry Traces",
+        "href": "https://opentelemetry.io/docs/concepts/signals/traces/",
+        "fingerprint": "4684bb04273f8a0eb0798e928028d8525a5b710d4d1a61b2b9235ff3b9fb120a",
+        "difficulty": 2
+      },
+      {
+        "id": "M30-001-13",
+        "type": "核心考点",
+        "topic": "容量估算",
+        "key": "LITTLES-LAW",
+        "prompt": "系统处于稳定状态，平均每秒完成 40 个任务，任务在系统内平均停留 0.25 秒。按 Little 定律，平均有多少个任务在系统内？",
+        "options": [
+          "160 个",
+          "40 个",
+          "10 个",
+          "0.625 个"
+        ],
+        "correct": 2,
+        "explanation": "平均在系统任务数＝平均吞吐率×平均停留时间＝40×0.25＝10。秒和每秒相消。",
+        "tip": "L＝λW。用同一系统边界和平均口径，算前先统一时间单位。",
+        "source": "MIT OpenCourseWare 排队论资料",
+        "href": "https://ocw.mit.edu/courses/1-225j-transportation-flow-systems-fall-2002/55cc67c8b32d96052f72a4a7ead51393_lec8queues.pdf#page=6",
+        "fingerprint": "997f1228613061e38f6ba63f395171f3e8f7e0a64ac0669bd9a459ac48dded12",
+        "difficulty": 2
+      },
+      {
+        "id": "M30-001-14",
+        "type": "热点推演",
+        "topic": "云原生",
+        "key": "PDB-VOLUNTARY-DISRUPTION",
+        "prompt": "三个健康副本的服务设置 PodDisruptionBudget，要求至少两个副本保持可用。通过驱逐接口进行计划节点维护时，哪个预期最合适？",
+        "options": [
+          "预算内可以驱逐一个健康副本，超预算的后续驱逐需要等待",
+          "允许同时驱逐三个副本",
+          "PDB 能阻止物理节点故障",
+          "PDB 会自动把副本数改成两个"
+        ],
+        "correct": 0,
+        "explanation": "PDB 用于限制自愿中断造成的并发影响。已有三个健康且要求至少两个时，预算允许一次减少一个，后续要看实际可用数。",
+        "tip": "PDB 管计划驱逐等自愿中断的预算。物理故障需要冗余、调度和故障恢复机制。",
+        "source": "Kubernetes Disruptions",
+        "href": "https://kubernetes.io/docs/concepts/workloads/pods/disruptions/",
+        "fingerprint": "d67f04c234d184768d29eef4f8226c1b9802efbc6e7f15998cf77098e5271061",
+        "difficulty": 2
+      },
+      {
+        "id": "M30-001-15",
+        "type": "热点推演",
+        "topic": "AI 应用设计",
+        "key": "AGENT-TOOL-AUTHORIZATION",
+        "prompt": "内部助手需要查询实例状态，少数获批请求才允许执行停机。怎样划分模型与工具的职责更合适？",
+        "options": [
+          "所有工具共用具有全权限的长期账号",
+          "由模型自行认定用户是否已获批",
+          "仅增加提示词提醒，工具继续允许任意停机",
+          "查询使用只读权限，停机走独立授权，工具端校验并记录"
+        ],
+        "correct": 3,
+        "explanation": "把只读与有副作用的能力拆开，授权与审计放在工具或业务层强制执行，能降低模型误判造成的影响。",
+        "tip": "对带副作用的工具应用最小权限和独立授权。模型的意图判断不能替代权限判断。",
+        "source": "OWASP Excessive Agency",
+        "href": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "fingerprint": "e6019e8f2a72bece4c883666b27908f4b2407fa88805c27fe756ce83224594e0",
+        "difficulty": 2
+      }
+    ]
+  },
+  "attempt": null
+}

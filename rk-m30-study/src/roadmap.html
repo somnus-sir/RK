@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>系统架构设计师 · 复习路线与覆盖表</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:900px;background:#f6f7f4;padding:28px 24px 56px;font:16px/1.68 system-ui,"Microsoft YaHei",sans-serif;color:#182f41}
+header{background:#16334a;color:#fff;padding:30px;border-radius:14px}
+h1,h2,h3,p,ul{margin:0}h1{font-size:clamp(25px,5vw,39px);line-height:1.35;margin:8px 0 13px;letter-spacing:.01em}
+header p{color:#d5e9ea}header b{font-size:14px;color:#a7e1d4}
+nav{display:flex;gap:16px;flex-wrap:wrap;padding-top:20px}a{color:inherit;text-underline-offset:5px}
+section{margin-top:30px;scroll-margin:16px}
+h2{font-size:22px;margin-bottom:8px}h3{font-size:17px;margin:15px 0 4px}
+p+p{margin-top:9px}strong{color:#142d40}
+.note,li p,footer{color:#465e6d;font-size:15px}
+.bands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:13px 0}
+article{background:white;border:1px solid #d5e1e0;border-radius:12px;padding:16px}
+article h3{margin:0 0 5px}article b{color:#036258;font-size:14px}
+article .cycle{color:#116459;font-size:14px}
+details{background:white;border:1px solid #d5e1e0;border-radius:10px;margin-top:9px}
+summary{padding:13px 16px;color:#193d55;font-weight:650;cursor:pointer}
+summary span{font-variant-numeric:tabular-nums;float:right;color:#086058}
+ul{list-style:none;padding:0 16px}
+li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid #e8edef;padding:10px 0}
+small{flex:none;color:#556977}
+small[data-status="待复练"]{color:#994210;font-weight:700}
+small[data-status="待交卷"]{color:#274a98;font-weight:700}
+small[data-status="已练"]{color:#076257}
+footer{margin-top:35px;padding-top:14px;border-top:1px solid #ced9dc}
+@media(max-width:620px){body{padding:13px 13px 40px}header{padding:20px}.bands{grid-template-columns:1fr}nav{gap:12px;font-size:14px}summary{padding:12px;font-size:15px}}
+@media print{body{background:white;padding:0;font-size:12px}header{background:#fff;color:#132e45;padding:0}header b,header p{color:inherit}nav{display:none}details::details-content{content-visibility:visible;display:block}li,article,summary{break-inside:avoid}h2,summary{break-after:avoid}li p,.note,footer{font-size:12px}}
+</style></head>
+<body><header>
+<b>系统架构设计师 · 30 分钟练习</b>
+<h1>复习路线与覆盖表</h1>
+<p>暂定 2027 年 5 月应考，计划在 4 月 30 日前完成四阶段训练。每天完成一次 30 分钟主练，有余力时加练一次，每套 18 分钟作答、9 分钟复盘、3 分钟记录。</p>
+<nav><a href="#next">接下来练什么</a><a href="#plan">阶段安排</a><a href="#topics">知识主题</a><a href="#skills">案例与论文</a></nav>
+</header>
+<section id="next"><h2>接下来练什么</h2>
+<p>连接复习应用后，先读取自己的云端进度，继续待做练习。交卷后再请求下一套，按阶段、薄弱点和覆盖缺口编题。每天一次主练，第二次可选，案例每套两题。</p>
+</section>
+<section id="plan"><h2>四阶段安排</h2>
+<p class="note">箭头表示每阶段循环的科目顺序。每套 30 分钟，案例和论文分项练习。</p>
+<div class="bands"><article><b>截至 2027-01-31</b><h3>核心诊断</h3><p>每轮完成 3 套综合、2 套案例、2 次论文训练。争取练遍 55 个综合主题，案例和论文各练齐 6 项能力，整理一个真实项目。</p><p class="cycle">综合 → 案例 → 综合 → 论文 → 综合 → 案例 → 论文</p></article><article><b>截至 2027-02-28</b><h3>专项巩固</h3><p>每轮选两个反复失分点，用新场景检验。案例写出方案、代价和验证方法，论文补充项目决策与实施证据。</p><p class="cycle">案例 → 综合 → 论文 → 案例 → 综合 → 案例 → 论文</p></article><article><b>截至 2027-03-31</b><h3>跨科应用</h3><p>每轮贯通一个主题。先做概念判断，再用案例论证，最后写成项目段落。月底前完成两份可复用的论文提纲。</p><p class="cycle">综合 → 案例 → 论文 → 综合 → 论文 → 案例 → 论文</p></article><article><b>截至 2027-04-30</b><h3>限时冲刺</h3><p>三科都按 18 分钟限时作答。每轮检查最近 3 套同科成绩、猜对和漏写评分点，下一轮优先修正反复失分项。</p><p class="cycle">综合 → 案例 → 论文 → 综合 → 案例 → 综合 → 论文</p></article></div>
+<p>每天首套推进轮换。第二套优先到期复练，其次跨科补缺。每七个练习日复查一次覆盖情况。</p>
+<p><strong>复练节奏</strong>　答错或漏写评分点隔 1 天，猜对隔 3 天。到期后在对应科目换情境复练。首次稳定答对后隔 7 天再确认，第二次稳定后移出队列。</p>
+</section>
+<section id="topics"><h2>知识主题 · 55 个</h2>
+<p>综合知识每套 15 题，至少跨 4 个方向，优先补 3 个未练主题，余量不足时补完余项。</p>
+<p class="note">点开方向查看具体考点。交卷才计入已练，待复练也算已练。热点推演每套最多 3 题，冲刺期最多 2 题。</p>
+<details ><summary>架构设计与评估<span>6 项</span></summary><ul><li><div><strong>质量属性</strong><p>用刺激、环境和响应度量描述性能、可用性或可修改性。</p></div><small>待云端读档</small></li><li><div><strong>架构评估</strong><p>用 ATAM 效用树识别风险、敏感点和权衡点。</p></div><small>待云端读档</small></li><li><div><strong>架构风格</strong><p>从约束判断分层、管道过滤、黑板和事件驱动的适用性。</p></div><small>待云端读档</small></li><li><div><strong>架构视图与文档</strong><p>区分 4+1 视图，选择能回答干系人问题的图与决策记录。</p></div><small>待云端读档</small></li><li><div><strong>架构设计过程</strong><p>提炼架构驱动因素，按质量属性分解职责与接口。</p></div><small>待云端读档</small></li><li><div><strong>架构演化</strong><p>识别侵蚀与技术债，设计渐进迁移、兼容和回退方案。</p></div><small>待云端读档</small></li></ul></details><details ><summary>系统工程与信息化<span>5 项</span></summary><ul><li><div><strong>系统工程</strong><p>区分生命周期、可行性分析、系统分解与集成验证。</p></div><small>待云端读档</small></li><li><div><strong>信息系统规划</strong><p>根据决策层次区分业务处理、管理信息与决策支持系统。</p></div><small>待云端读档</small></li><li><div><strong>企业架构</strong><p>建立业务、数据、应用与技术架构之间的映射。</p></div><small>待云端读档</small></li><li><div><strong>业务流程</strong><p>找出流程瓶颈，比较流程优化、重组与自动化。</p></div><small>待云端读档</small></li><li><div><strong>企业应用集成</strong><p>选择数据、接口、消息或流程集成，处理异构系统边界。</p></div><small>待云端读档</small></li></ul></details><details ><summary>软件工程与建模<span>7 项</span></summary><ul><li><div><strong>需求工程</strong><p>从材料中识别功能、质量约束、需求冲突与追踪关系。</p></div><small>待云端读档</small></li><li><div><strong>软件测试</strong><p>选择边界值、等价类、路径覆盖及集成测试策略。</p></div><small>待云端读档</small></li><li><div><strong>软件工程</strong><p>比较 RUP、敏捷、原型与瀑布模型的阶段产物和风险。</p></div><small>待云端读档</small></li><li><div><strong>UML 建模</strong><p>补全用例、类、顺序或状态图，核对消息、关系和多重性。</p></div><small>待云端读档</small></li><li><div><strong>软件设计</strong><p>判断内聚、耦合、职责和依赖方向。</p></div><small>待云端读档</small></li><li><div><strong>设计模式</strong><p>从变化点选择创建型、结构型或行为型模式并解释代价。</p></div><small>待云端读档</small></li><li><div><strong>构件与复用</strong><p>明确构件契约、接口适配、复用条件和产品线可变点。</p></div><small>待云端读档</small></li></ul></details><details ><summary>计算平台与网络<span>6 项</span></summary><ul><li><div><strong>计算机组成</strong><p>计算流水线、Cache 命中耗时及处理器加速比。</p></div><small>待云端读档</small></li><li><div><strong>操作系统</strong><p>推演调度、同步互斥、死锁、分页和页面置换。</p></div><small>待云端读档</small></li><li><div><strong>网络</strong><p>计算子网与路由，分析协议、传输时延和负载均衡。</p></div><small>待云端读档</small></li><li><div><strong>存储与虚拟化</strong><p>比较 RAID 容量与容错、块和文件存储及资源隔离。</p></div><small>待云端读档</small></li><li><div><strong>嵌入式与实时系统</strong><p>按截止期、资源与功耗选择调度和软硬件划分。</p></div><small>待云端读档</small></li><li><div><strong>信息物理系统</strong><p>分析感知、计算、控制闭环与云边端任务分配。</p></div><small>待云端读档</small></li></ul></details><details ><summary>数据管理与智能应用<span>7 项</span></summary><ul><li><div><strong>数据架构</strong><p>从概念模型推导逻辑表、分区和读写路径。</p></div><small>待云端读档</small></li><li><div><strong>数据库</strong><p>分析函数依赖、范式、关系代数、SQL 与索引选择。</p></div><small>待云端读档</small></li><li><div><strong>事务与并发控制</strong><p>判断隔离异常、封锁、版本控制与故障恢复。</p></div><small>待云端读档</small></li><li><div><strong>数据仓库与大数据</strong><p>区分事实与维度、OLAP、批流处理和数据湖。</p></div><small>待云端读档</small></li><li><div><strong>数据治理</strong><p>为主数据、质量校验、血缘和生命周期确定责任。</p></div><small>待云端读档</small></li><li><div><strong>知识图谱</strong><p>区分实体识别、消歧、融合与关系推理。</p></div><small>待云端读档</small></li><li><div><strong>AI 应用设计</strong><p>考察检索、授权、输出评估与人工复核的边界。</p></div><small>待云端读档</small></li></ul></details><details ><summary>分布式与云架构<span>5 项</span></summary><ul><li><div><strong>分布式系统</strong><p>分析复制、一致性、分区容错、幂等与分布式事务。</p></div><small>待云端读档</small></li><li><div><strong>服务化与微服务</strong><p>比较 SOA、微服务、领域边界和服务治理策略。</p></div><small>待云端读档</small></li><li><div><strong>中间件</strong><p>选择 RPC、消息队列或事务中间件，处理重试与顺序。</p></div><small>待云端读档</small></li><li><div><strong>Web 架构</strong><p>设计会话、CDN、反向代理与多级缓存失效策略。</p></div><small>待云端读档</small></li><li><div><strong>云原生</strong><p>权衡容器编排、弹性伸缩、滚动发布和服务网格。</p></div><small>待云端读档</small></li></ul></details><details ><summary>质量与运行保障<span>6 项</span></summary><ul><li><div><strong>可靠性</strong><p>计算串并联系统可靠度和可用度，比较冗余与故障切换。</p></div><small>待云端读档</small></li><li><div><strong>性能计算</strong><p>计算响应时间、吞吐量、加速比并识别瓶颈。</p></div><small>待云端读档</small></li><li><div><strong>容量估算</strong><p>用 Little 定律、峰值流量与冗余系数估算容量。</p></div><small>待云端读档</small></li><li><div><strong>容灾与恢复</strong><p>依 RTO、RPO 选择备份、异地复制和恢复演练方案。</p></div><small>待云端读档</small></li><li><div><strong>可观测性</strong><p>关联日志、指标、追踪，验证告警与服务目标。</p></div><small>待云端读档</small></li><li><div><strong>部署与运维</strong><p>为持续交付、灰度、回滚和故障复盘设定门槛。</p></div><small>待云端读档</small></li></ul></details><details ><summary>信息安全<span>5 项</span></summary><ul><li><div><strong>安全架构</strong><p>划分信任边界，选择纵深防御和最小权限措施。</p></div><small>待云端读档</small></li><li><div><strong>信息安全基础</strong><p>区分机密性、完整性、可用性及签名与证书的用途。</p></div><small>待云端读档</small></li><li><div><strong>身份与访问控制</strong><p>比较认证、授权、单点登录、RBAC 和 ABAC。</p></div><small>待云端读档</small></li><li><div><strong>网络与应用安全</strong><p>按场景选择网络隔离、传输保护、输入校验和审计。</p></div><small>待云端读档</small></li><li><div><strong>数据安全</strong><p>根据分类分级选择脱敏、存储保护和访问审计。</p></div><small>待云端读档</small></li></ul></details><details ><summary>项目管理与规范<span>5 项</span></summary><ul><li><div><strong>项目计划</strong><p>计算关键路径、时差、挣值偏差与完工估算。</p></div><small>待云端读档</small></li><li><div><strong>项目管理</strong><p>分析范围、成本、沟通、质量、采购与风险应对。</p></div><small>待云端读档</small></li><li><div><strong>配置管理</strong><p>区分配置项、基线、变更控制与配置审计。</p></div><small>待云端读档</small></li><li><div><strong>标准化</strong><p>判断标准类别、适用范围与软件质量模型。</p></div><small>待云端读档</small></li><li><div><strong>法律法规与知识产权</strong><p>区分软件著作权、专利、合同归属和许可义务。</p></div><small>待云端读档</small></li></ul></details><details ><summary>算法数学与英语<span>3 项</span></summary><ul><li><div><strong>数据结构与算法</strong><p>推演树与图、查找和排序，比较时间与空间复杂度。</p></div><small>待云端读档</small></li><li><div><strong>数学与运筹</strong><p>求解概率期望、决策树、线性规划与资源调度。</p></div><small>待云端读档</small></li><li><div><strong>专业英语</strong><p>用英文技术段落训练术语辨析、指代和上下文填空。</p></div><small>待云端读档</small></li></ul></details>
+</section>
+<section id="skills"><h2>案例与论文 · 分科训练</h2>
+<p>案例每套围绕同一材料固定两题，论文每套练 1–4 项，按评分点自评。若仍有空白能力，每套至少补一项。漏写的评分点进入该科复练。</p>
+<details open><summary>案例分析<span>6 项</span></summary><ul><li><div><strong>需求与场景</strong><p>从材料定位干系人、约束和可测量的质量场景。</p></div><small>待云端读档</small></li><li><div><strong>图表与建模</strong><p>按题干补全模型、接口或时序，核对上下文一致性。</p></div><small>待云端读档</small></li><li><div><strong>方案与权衡</strong><p>结合约束比较至少两种方案，说明代价和选择依据。</p></div><small>待云端读档</small></li><li><div><strong>计算与判断</strong><p>列出条件、公式、代入和单位，再解释结果能否达标。</p></div><small>待云端读档</small></li><li><div><strong>故障与对策</strong><p>从症状定位成因，给出针对性架构策略及其副作用。</p></div><small>待云端读档</small></li><li><div><strong>验证与改进</strong><p>为方案给出验证方法、通过标准与失败后的处理。</p></div><small>待云端读档</small></li></ul></details><details open><summary>论文<span>6 项</span></summary><ul><li><div><strong>审题与提纲</strong><p>拆解各子问，列出论点、项目证据及对应段落。</p></div><small>待云端读档</small></li><li><div><strong>项目与职责</strong><p>结合真实项目说明业务规模、约束、个人角色和决策权限。</p></div><small>待云端读档</small></li><li><div><strong>架构与选型</strong><p>比较备选方案，把选择理由落到项目约束和架构决策上。</p></div><small>待云端读档</small></li><li><div><strong>实施与难点</strong><p>展开一个具体难点，交代关键实现、协作和修正过程。</p></div><small>待云端读档</small></li><li><div><strong>效果与反思</strong><p>用可核实的前后指标或验收证据说明成效，交代不足与改进。</p></div><small>待云端读档</small></li><li><div><strong>摘要与成文</strong><p>写摘要或限时段落，检查项目、主题、方法与结果前后呼应。</p></div><small>待云端读档</small></li></ul></details>
+<h3>把一个知识点用到三科</h3>
+<p>以容灾为例，综合题先辨认恢复时间和允许丢失的数据量。案例题根据业务约束比较备份和切换策略，提出演练标准。论文再结合真实项目，写清自己怎样选型、验证，还有哪些不足。</p>
+</section>
+<footer>本页列出个人备考计划，实际练习状态请在复习总览中读档查看。考试安排以官方通知为准。</footer>
+</body></html>

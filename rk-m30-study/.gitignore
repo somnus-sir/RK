@@ -1,0 +1,6 @@
+dist/
+*.sqlite
+__pycache__/
+*.pyc
+.env
+.env.*
