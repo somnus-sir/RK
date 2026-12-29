@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read study progress using a personal Cloud HTTP secret."""
+"""Read study progress using personal Cloud HTTP secrets."""
 import argparse
 import json
 import os
@@ -25,15 +25,20 @@ def main():
             or not re.fullmatch(r"[A-Za-z0-9.-]+", parsed.hostname)):
         parser.error("STUDY_BASE_URL 须为不含路径和账号信息的 HTTPS 站点地址")
     token = os.environ.get("STUDY_READ_TOKEN", "")
+    sites_token = os.environ.get("STUDY_SITES_TOKEN", "")
     # Cloud HTTP secrets may be proxy placeholders. Send them only via HTTPS.
     if not token or any(character.isspace() or character in '"\\' for character in token):
         parser.error("请在云环境的个人 HTTP secrets 中配置 STUDY_READ_TOKEN")
+    if not sites_token or any(ord(character) < 32 or ord(character) > 126
+                              or character in '"\\' for character in sites_token):
+        parser.error("请在云环境的个人 HTTP secrets 中配置 STUDY_SITES_TOKEN，值为完整服务认证头值")
     url = origin + "/api/cloud/progress"
     if args.pack_id:
         url += "?" + urlencode({"pack_id": args.pack_id})
     config = (
         'url = "' + url + '"\n'
         'header = "Authorization: Bearer ' + token + '"\n'
+        'header = "OAI-Sites-Authorization: ' + sites_token + '"\n'
         'header = "Accept: application/json"\n'
         'silent\nshow-error\nmax-time = 20\n'
         'write-out = "\\n%{http_code}"\n'
@@ -53,7 +58,7 @@ def main():
     body, _, status = completed.stdout.rpartition("\n")
     if status != "200":
         messages = {
-            "401": "只读凭据无效、已撤销或已到期。请在复习应用重新授权。",
+            "401": "认证失败，请分别检查 Sites 服务凭据和应用只读凭据，含到期或撤销状态。",
             "403": "访问被拒绝。请核对云环境域名规则及 Sites 网关认证要求。",
             "404": "接口或练习记录不存在，或该套题尚未交卷。请核对部署版本和练习编号。",
             "503": "读档暂不可用，请确认数据库迁移已执行。",
