@@ -146,6 +146,7 @@ export function summarize(packs, attempts, day=today()) {
         s.missing = q.rubric?.filter((_,j)=>!attempt.rubric[i].includes(j));
         problems.push({id:q.id,pack:pack.id,key:q.key,topic:q.topic,status:result.status,
           prompt:q.prompt,answer:attempt.answers[i],reference:q.options ? q.options[q.correct] : q.rubric,
+          ...(q.options ? {options:q.options,correct:q.correct} : {}),
           explanation:q.explanation,mode:pack.mode,skill:q.skill,missing:s.missing});
       } else {
         if (result.status==='right') s.stable++;

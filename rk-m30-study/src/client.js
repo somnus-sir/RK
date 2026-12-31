@@ -97,7 +97,9 @@ function home(state) {
     ${escape(x.mode)} · ${x.earned}/${x.total}${x.self?'（自评）':''}</li>`);
   const problems = state.problems.slice().reverse().map(x => `<details><summary>${labels[x.status]} ·
     ${escape(x.topic)} · <a href="${href(x.pack)}">${escape(x.id)}</a></summary>
-    <p>${escape(x.prompt)}</p><p>${escape(x.explanation)}</p></details>`);
+    <p class="feedback-text">${escape(x.prompt)}</p>
+    ${x.options ? reviewOptions(x, x.answer) : ''}
+    <p class="feedback-text"><strong>解析</strong> ${escape(x.explanation)}</p></details>`);
   app.innerHTML = `<section class="surface">
     <div class="headrow"><h2>${escape(state.phase)}</h2><span class="small">每天 1–2 次 · 每次 30 分钟</span></div>
     <p>${escape(state.goal)}</p>
@@ -157,6 +159,15 @@ function renderRubric(items) {
     '<label for="remark">复盘备注（可选）</label><textarea id="remark" rows="2" maxlength="500"></textarea><button class="btn primary" id="submit">保存自评与原答</button><p id="status" class="error gap" role="status"></p></section>';
 }
 
+function reviewOptions(question, answer) {
+  const options = question.options.map((option, index) => {
+    const selected = index === answer ? ' <strong>你的选择</strong>' : '';
+    const correct = index === question.correct ? ' <strong>正确答案</strong>' : '';
+    return `<li class="feedback-text">${escape(option)}${selected}${correct}</li>`;
+  });
+  return `<ol type="A" aria-label="原题选项">${options.join('')}</ol>`;
+}
+
 function renderResult(value) {
   clearInterval(timer);
   const {pack,attempt,results}=value;
@@ -168,12 +179,12 @@ function renderResult(value) {
     '<section class="surface"><h2>答案与讲解</h2><div class="review-row">'+pack.questions.map((q,i)=>{
       const r=results[i];
       const marked=!['right','self'].includes(r.status);
-      const inline=q.options?'<p>你的选择 '+letter(attempt.answers[i])+' · 正确答案 '+letter(q.correct)+' '+escape(q.options[q.correct])+'</p>':
+      const inline=q.options?reviewOptions(q,attempt.answers[i]):
         '<p class="feedback-text">你的作答 '+escape(attempt.answers[i])+'</p><ul>'+q.rubric.map((point,j)=>'<li>'+
         (attempt.rubric[i].includes(j)?'已写出 · ':'待补 · ')+escape(point)+'</li>').join('')+'</ul>';
       return '<details '+(marked?'open':'')+'><summary><span class="cat '+(r.status==='wrong'?'bad':'')+'">'+labels[r.status]+'</span>'+
         (i+1)+'. '+escape(q.topic)+(q.skill?' · '+escape(q.skill):'')+'</summary><p class="feedback-text">'+escape(q.prompt)+'</p>'+inline+
-        '<p class="feedback-text">'+escape(q.explanation)+'</p>'+(q.tip?'<p>'+escape(q.tip)+'</p>':'')+
+        '<p class="feedback-text"><strong>解析</strong> '+escape(q.explanation)+'</p>'+(q.tip?'<p>'+escape(q.tip)+'</p>':'')+
         (q.href?'<p><a href="'+escape(q.href)+'" rel="noreferrer">'+escape(q.source)+'</a></p>':'<p>'+escape(q.source)+'</p>')+'</details>';
     }).join('')+'</div></section>';
 }

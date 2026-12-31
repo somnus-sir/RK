@@ -9,7 +9,7 @@ const tools = [
   {
     name:'read_study_progress',
     description:'继续系统架构设计师复习前先调用。读取暂定 2027 年 5 月复习路线、待做套题、分科覆盖、近期题目、错题与猜对、到期复练、近七天练习天数、今日已交卷次数和主练或加练建议。',
-    inputSchema:{type:'object',properties:{pack_id:{type:'string',description:'可选。读取指定已交卷练习的完整答案、原答、解析和评分。'}},additionalProperties:false}
+    inputSchema:{type:'object',properties:{pack_id:{type:'string',description:'可选。读取指定已交卷练习的原始题干、全部选项、用户作答、正确答案、解析和评分。复盘选择题时，先逐字列出完整题干和 A–D 选项，标明用户所选和正确项，再给解析。'}},additionalProperties:false}
   },
   {
     name:'publish_study_pack',
@@ -49,17 +49,19 @@ function result(pack,attempt) {
   return {pack:visiblePack(pack,attempt),attempt:attempt??null,results:attempt?grade(pack,attempt):null,schedule};
 }
 
+const reviewFormat = '复盘已交卷的选择题时，先逐字列出完整题干和 A–D 原始选项，标明用户所选和正确项，再给解析。';
+
 function studyReadout(packs, attempts, url, requested) {
   const practice = id => new URL('/practice/' + id, url.origin).href;
   if (requested !== null && requested !== undefined) {
     if (!validId(requested)) return {error:'练习编号无效。'};
     const pack = packs.find(item => item.id === requested);
     if (!pack || !attempts[requested]) return {error:'该套题尚未交卷，或不存在。'};
-    return {...result(pack, attempts[requested]), url:practice(requested)};
+    return {...result(pack, attempts[requested]), url:practice(requested), reviewFormat};
   }
   const progress = summarize(packs, attempts);
   return {...progress, issued:progress.issued.slice(-3), problems:progress.problems.slice(-20),
-    home:url.origin, practice:progress.open ? practice(progress.open) : null,
+    home:url.origin, practice:progress.open ? practice(progress.open) : null, reviewFormat,
     usage:'任意对话先读档。有 open 则继续该套。每天一次主练，第二次可选。有出题工具且用户要求新题时，按 next.session 和 next.mode 编题并登记。加练优先到期复练，无到期则换科练习。若 daily.completed 已达 2，建议今天收尾，下一次主练为 daily.nextMain。案例固定同一材料两题，每题一个明确任务。主观题优先 skillTargets，同时有复练和新能力时安排两个小问。已发题目保留原卷。主观题得分来自自评，可结合原答和评分点点评。'};
 }
 
